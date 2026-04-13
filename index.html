@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Beranda Valhoodie, brand streetwear yang berawal dari tugas kuliah dan fokus pada hoodie simple yet calm."
+    />
+    <title>Valhoodie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/images/icon.png?v=2"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="assets/images/icon.png?v=2"
+    />
+    <link rel="shortcut icon" href="assets/images/icon.png?v=2" />
+    <link rel="apple-touch-icon" href="assets/images/icon.png?v=2" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .home-editorial {
+        background-color: #121212;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 88px 88px;
+        color: #f3f3f3;
+      }
+
+      .home-editorial .site-header {
+        background: rgba(18, 18, 18, 0.96);
+        border-bottom-color: #d9d9d9;
+        backdrop-filter: blur(8px);
+      }
+
+      .home-editorial .logo,
+      .home-editorial .site-nav a,
+      .home-editorial .section-copy,
+      .home-editorial .product-text {
+        color: #f3f3f3;
+      }
+
+      .home-editorial .site-nav a::after {
+        background: #f3f3f3;
+      }
+
+      .home-editorial .site-nav a[aria-current="page"] {
+        color: #cfcfcf;
+      }
+
+      .editorial-hero {
+        padding: 0 0 1.5rem;
+        background: #121212;
+      }
+
+      .editorial-frame {
+        position: relative;
+        width: min(1320px, calc(100% - 2rem));
+        min-height: calc(100vh - 82px);
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 1.25rem;
+        overflow: hidden;
+      }
+
+      .editorial-ghost {
+        position: absolute;
+        top: 10rem;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: "Oswald", sans-serif;
+        font-size: clamp(5rem, 14vw, 12rem);
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        color: rgba(255, 255, 255, 0.035);
+        text-transform: uppercase;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+
+      .editorial-topline {
+        position: absolute;
+        inset: auto auto 1rem 1rem;
+        display: flex;
+        gap: 3rem;
+        z-index: 3;
+      }
+
+      .editorial-year,
+      .editorial-est {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-family: "Oswald", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #f3f3f3;
+      }
+
+      .editorial-layout {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) minmax(380px, 520px) minmax(
+            260px,
+            1fr
+          );
+        align-items: center;
+        gap: 1.5rem;
+        min-height: calc(100vh - 130px);
+        z-index: 2;
+      }
+
+      .editorial-left,
+      .editorial-right {
+        position: relative;
+        min-height: 100%;
+        align-self: stretch;
+      }
+
+      .editorial-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+
+      .editorial-kicker {
+        margin-top: 5rem;
+        font-family: "Oswald", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #f3f3f3;
+      }
+
+      .editorial-word {
+        font-family: "Oswald", sans-serif;
+        font-weight: 700;
+        line-height: 0.82;
+        letter-spacing: -0.08em;
+        text-transform: uppercase;
+      }
+
+      .editorial-word-main,
+      .editorial-word-bottom,
+      .editorial-word-side {
+        color: #f3f3f3;
+        text-shadow: -3px 0 0 rgba(255, 255, 255, 0.08);
+      }
+
+      .editorial-word-main {
+        margin-top: 1rem;
+        font-size: clamp(5.5rem, 12vw, 10.5rem);
+      }
+
+      .editorial-word-bottom {
+        position: absolute;
+        left: 0;
+        bottom: 1rem;
+        font-size: clamp(5rem, 10vw, 8.8rem);
+      }
+
+      .editorial-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 70px;
+        padding: 0.9rem 2.2rem;
+        border: 1.5px solid #d9d9d9;
+        background: transparent;
+        font-family: "Oswald", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #f3f3f3;
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease,
+          background 180ms ease,
+          color 180ms ease;
+      }
+
+      .editorial-button:hover,
+      .editorial-button:focus-visible {
+        transform: translate(4px, 4px);
+        box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.72);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .editorial-model {
+        align-self: end;
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+        align-items: end;
+      }
+
+      .editorial-model img {
+        width: 100%;
+        max-height: 70vh;
+        object-fit: contain;
+        filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.3));
+      }
+
+      .editorial-note {
+        max-width: 20rem;
+        margin-top: 6rem;
+        margin-left: auto;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #b2b2b2;
+      }
+
+      .editorial-actions {
+        margin-top: auto;
+        padding-bottom: 1rem;
+      }
+
+      .editorial-word-side {
+        font-size: clamp(5.2rem, 11vw, 9.2rem);
+      }
+
+      .editorial-script {
+        margin-top: -1.2rem;
+        font-family: "Times New Roman", serif;
+        font-size: clamp(2.4rem, 5vw, 4.6rem);
+        font-style: italic;
+        color: #f3f3f3;
+      }
+
+      .home-products,
+      .home-story {
+        background: transparent;
+      }
+
+      .home-products .container {
+        position: relative;
+      }
+
+      .home-products-tagline {
+        position: absolute;
+        top: 75rem;
+        right: 20rem;
+        width: min(18rem, 100%);
+        font-family: "Oswald", sans-serif;
+        font-size: clamp(5rem, 15vw, 8rem);
+        font-weight: 700;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.16);
+        pointer-events: none;
+      }
+
+      .home-editorial .section-kicker,
+      .home-editorial .product-category {
+        color: #cfcfcf;
+      }
+
+      .home-editorial .product-card,
+      .home-editorial .story-copy {
+        border-color: #d9d9d9;
+        background: rgba(44, 44, 44, 0.94);
+      }
+
+      .home-editorial .product-media,
+      .home-editorial .mini-gallery-item {
+        background: #202020;
+        border-color: #d9d9d9;
+      }
+
+      .home-editorial .button {
+        border-color: #d9d9d9;
+        background: #d9d9d9;
+        color: #111111;
+        box-shadow: 6px 6px 0 #5d5d5d;
+      }
+
+      .home-editorial .button:hover,
+      .home-editorial .button:focus-visible {
+        background: transparent;
+        color: #f3f3f3;
+      }
+
+      .home-editorial .tag {
+        background: #d9d9d9;
+        color: #111111;
+      }
+
+      .home-editorial .site-footer {
+        border-top: 2px solid #d9d9d9;
+        background: #080808;
+        color: #ffffff;
+      }
+
+      .home-editorial .footer-links a {
+        color: #f3f3f3;
+      }
+
+      @media (max-width: 980px) {
+        .home-products-tagline {
+          position: static;
+          max-width: none;
+          margin: 0 0 1.5rem;
+          text-align: left;
+        }
+
+        .editorial-layout {
+          grid-template-columns: 1fr;
+          align-items: start;
+          gap: 1.5rem;
+          min-height: auto;
+          padding-top: 4rem;
+        }
+
+        .editorial-left,
+        .editorial-right {
+          min-height: auto;
+        }
+
+        .editorial-word-bottom,
+        .editorial-topline {
+          position: static;
+        }
+
+        .editorial-word-bottom,
+        .editorial-word-side {
+          margin-top: 1rem;
+        }
+
+        .editorial-note {
+          max-width: 100%;
+          margin: 0;
+        }
+
+        .editorial-model {
+          order: -1;
+          max-width: 420px;
+          margin: 0 auto;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .editorial-frame {
+          padding-top: 1rem;
+        }
+
+        .editorial-ghost {
+          top: 3.5rem;
+          font-size: 4rem;
+        }
+
+        .editorial-kicker {
+          margin-top: 0;
+        }
+
+        .editorial-word-main,
+        .editorial-word-bottom,
+        .editorial-word-side {
+          letter-spacing: -0.06em;
+        }
+
+        .editorial-script {
+          margin-top: -0.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="home-editorial">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="index.html">
+          <img src="assets/images/icon.png" alt="Valhoodie icon" />
+          <span>VALHOODIE</span>
+        </a>
+        <nav class="site-nav" aria-label="Navigasi utama">
+          <a aria-current="page" href="index.html">Beranda</a>
+          <a href="shop.html">Shop</a>
+          <a href="lookbook.html">Lookbook</a>
+          <a href="about.html">Tentang</a>
+          <a href="contact.html">Kontak</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="editorial-hero">
+        <div class="editorial-frame">
+          <p class="editorial-ghost">VALHOODIE</p>
+          <div class="editorial-layout">
+            <div class="editorial-left">
+              <h1 class="editorial-word editorial-word-main">NEW</h1>
+              <h2 class="editorial-word editorial-word-bottom">DROP</h2>
+            </div>
+
+            <figure class="editorial-model">
+              <img
+                src="assets/images/19.png"
+                alt="Hero hoodie utama Valhoodie"
+              />
+            </figure>
+
+            <div class="editorial-right">
+              <p class="editorial-note">
+                Berawal dari tugas kuliah, Valhoodie dibikin jadi brand
+                streetwear yang dipake kalau ada project.
+              </p>
+              <div class="editorial-actions">
+                <a class="editorial-button" href="shop.html"
+                  >Belanja Sekarang</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section home-products">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">Pilihan Favorit</p>
+            <h2>Produk Paling Keren</h2>
+            <p class="section-copy">
+              Valhoodie fokus di hoodie sebagai produk utama, tapi tetap punya
+              item fashion lain biar vibe street fashion-nya makin kerasa.
+            </p>
+          </div>
+          <p class="home-products-tagline">Hoodienya Orang Keren</p>
+          <div class="product-grid">
+            <article class="product-card product-featured">
+              <div class="product-media">
+                <img
+                  src="assets/images/9.png"
+                  alt="Ghost Heart Hoodie tampilan utama"
+                />
+              </div>
+              <div class="product-body">
+                <p class="product-category">Hoodies</p>
+                <h3>Ghost Heart Hoodie</h3>
+                <p class="product-price">Rp189.000</p>
+                <p class="product-text">
+                  Hoodie tebal warna broken white dengan graphic ghost dan hati
+                  yang bikin look lo langsung stand out.
+                </p>
+                <div class="meta-row">
+                  <span>Ukuran: S, M, L, XL</span>
+                  <span class="tag">Paling Laku</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-media">
+                <img
+                  src="assets/images/10.png"
+                  alt="Rose Bloom Cropped Hoodie tampilan produk"
+                />
+              </div>
+              <div class="product-body">
+                <p class="product-category">Hoodies</p>
+                <h3>Rose Bloom Cropped Hoodie</h3>
+                <p class="product-price">Rp189.000</p>
+                <p class="product-text">
+                  Hoodie cropped warna cream dengan graphic mawar di depan dan
+                  aksen kupu-kupu di lengan.
+                </p>
+                <div class="meta-row">
+                  <span>Ukuran: S, M, L</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-media">
+                <img
+                  src="assets/images/11.png"
+                  alt="Blue Jelly Hoodie tampilan produk"
+                />
+              </div>
+              <div class="product-body">
+                <p class="product-category">Hoodies</p>
+                <h3>Blue Jelly Hoodie</h3>
+                <p class="product-price">Rp189.000</p>
+                <p class="product-text">
+                  Hoodie putih clean dengan graphic jellyfish biru yang ringan,
+                  tenang, dan gampang dipaduin.
+                </p>
+                <div class="meta-row">
+                  <span>Ukuran: S, M, L, XL</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="button-row">
+            <a class="button" href="shop.html">Lihat Semua Koleksi</a>
+            <a class="inline-link" href="shop.html">Lihat Semua Produk</a>
+          </div>
+          <div class="mini-gallery">
+            <figure class="mini-gallery-item">
+              <img src="assets/images/12.png" alt="Detail produk Valhoodie 1" />
+            </figure>
+            <figure class="mini-gallery-item">
+              <img src="assets/images/16.png" alt="Detail produk Valhoodie 2" />
+            </figure>
+            <figure class="mini-gallery-item">
+              <img src="assets/images/17.png" alt="Detail produk Valhoodie 3" />
+            </figure>
+            <figure class="mini-gallery-item">
+              <img src="assets/images/15.png" alt="Detail produk Valhoodie 4" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section home-story">
+        <div class="container story-grid">
+          <div class="story-title">
+            <p class="section-kicker">Fun Fact</p>
+            <h2>Berawal Dari Tugas, Jadi Bahan Tugas Lainnya.</h2>
+          </div>
+          <div class="story-copy">
+            <p>
+              Valhoodie berawal dari tugas mata kuliah Pengantar Teknologi
+              Informasi, waktu mahasiswa diminta bikin produk digital beserta
+              sosial medianya.
+            </p>
+            <p>
+              Dari situ lahir brand yang nggak cuma jual produk, tapi juga bawa
+              pesan gaya hidup keren dan pede lewat tagline
+              <span>Hoodienya Orang Keren</span>.
+            </p>
+            <a class="button" href="about.html">Tentang Valhoodie</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <a class="logo" href="index.html">
+            <img src="assets/images/icon.png" alt="Valhoodie icon" />
+            <span>VALHOODIE</span>
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="shop.html">Shop</a>
+          <a href="lookbook.html">Lookbook</a>
+          <a href="about.html">Tentang</a>
+          <a href="contact.html">Kontak</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
